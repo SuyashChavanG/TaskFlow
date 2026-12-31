@@ -267,35 +267,35 @@ Testing activities include:
 
 Code0 was considered as an AI-assisted development tool during the development of TaskFlow. The following development activities represent the areas where AI-assisted development support was intended to be applied.
 
-### Development Activity 1 – Backend Development
+### Development Activity 1 – Backend Codebase Analysis**
 
-- **Activity:** Developed the backend REST API structure for TaskFlow, including routes, controllers and database connectivity.
-- **Files involved:** `server.js`, `config/db.js`, `controllers/taskController.js`, `routes/taskRoutes.js`.
-- **Outcome:** Established a modular Express.js backend architecture with MongoDB integration and task management endpoints.
+- **Activity:** Used Code0 to analyze the TaskFlow backend architecture, REST API request flow, database models, controllers, routes, and middleware. Identified potential security vulnerabilities and code-quality improvements.
+- **Files involved:** `server.js`, `config/db.js`, `authController.js`, `taskController.js`, `authRoutes.js`, `taskRoutes.js`, `User.js`, `Task.js`, `authMiddleware.js`, `validateRequest.js`, `errorMiddleware.js`, `asyncHandler.js`.
+- **Outcome:** Understood the backend architecture and identified improvements related to regex search validation, pagination, error handling, authentication security, and environment configuration. No files were modified during this review.
 
-### Development Activity 2 – Authentication Implementation
+### Development Activity 2 – Authentication Security Review**
 
-- **Activity:** Implemented user registration, login, password hashing and JWT-based authentication.
-- **Files involved:** `models/User.js`, `controllers/authController.js`, `middleware/authMiddleware.js`, `routes/authRoutes.js`.
-- **Outcome:** Created a secure authentication workflow with protected API access and user-specific authorization.
+- **Activity:** Used Code0 to review TaskFlow's authentication system, including user registration, login, bcrypt password hashing, JWT generation and verification, protected routes, and unauthorized request handling.
+- **Files involved:** `authController.js`, `authMiddleware.js`, `authRoutes.js`, `User.js`, `AuthContext.jsx`, `errorMiddleware.js`, `taskController.js`.
+- **Outcome:** Verified core authentication behavior and identified security improvements involving exposed credential-like values, dashboard data isolation, missing rate limiting, JWT security, browser token storage, and error handling. No files were modified during the review.
 
-### Development Activity 3 – Frontend Development
+### Development Activity 3 – Task Management API Review**
 
-- **Activity:** Developed the React frontend, including authentication pages, dashboard, task management interface and reusable components.
-- **Files involved:** `App.jsx`, `pages/Dashboard.jsx`, `pages/Tasks.jsx`, `components/Sidebar.jsx`, `components/TaskCard.jsx`, `components/TaskForm.jsx`.
-- **Outcome:** Built an interactive frontend with task creation, editing, deletion, search and filtering functionality.
+- **Activity:** Used Code0 to analyze TaskFlow's task management REST APIs, including task creation, retrieval, updating, deletion, search, filtering, and dashboard statistics.
+- **Files involved:** `taskController.js`, `taskRoutes.js`, `Task.js`, `authMiddleware.js`, `validateRequest.js`, `errorMiddleware.js`, `asyncHandler.js`.
+- **Outcome:** Verified CRUD operations and user-specific task ownership. Identified improvements related to dashboard statistics isolation, search validation, pagination, due-date handling, database indexing, and error handling. No files were modified during the review.
 
-### Development Activity 4 – Debugging and Error Resolution
+### Development Activity 4 – Frontend Code Review**
 
-- **Activity:** Investigated and resolved development issues involving backend connectivity, MongoDB Atlas configuration, React component structure and API integration.
-- **Files involved:** `server.js`, `config/db.js`, `api/axios.js`, `App.jsx`.
-- **Outcome:** Improved application stability and resolved development errors encountered during implementation and integration.
+- **Activity:** Used Code0 to review the React frontend architecture, reusable components, authentication context, protected routes, Axios integration, dashboard, and task-management workflows.
+- **Files involved:** `App.jsx`, `AuthContext.jsx`, `axios.js`, `ProtectedRoute.jsx`, `Dashboard.jsx`, `Tasks.jsx`, `Login.jsx`, `Register.jsx`, `Sidebar.jsx`, `TaskCard.jsx`, `TaskForm.jsx`, `index.css`.
+- **Outcome:** Identified improvements involving authentication error handling, API request management, dashboard loading states, password validation, accessibility, responsive navigation, and frontend/backend consistency.
 
-### Development Activity 5 – Code Review and Improvement
+ ### Development Activity 5 – Final Project Quality and Submission-Readiness Review**
 
-- **Activity:** Reviewed the project structure and improved code organization, reusable components, input validation and error-handling practices.
-- **Files involved:** `middleware/validateRequest.js`, `middleware/errorMiddleware.js`, `components/TaskCard.jsx`, `components/TaskForm.jsx`.
-- **Outcome:** Improved maintainability, consistency and readability of the application.
+- **Activity:** Used Code0 to perform a final review of the TaskFlow MERN project, covering repository structure, dependencies, environment configuration, Git status, README documentation, backend startup, and frontend build/lint readiness.
+- **Files involved:** `package.json`, `backend/package.json`, `frontend/package.json`, `.gitignore`, `backend/.env.example`, `README.md`, `backend/src/server.js`, `backend/src/controllers/taskController.js`.
+- **Outcome:** Identified submission blockers involving exposed credential-like values, dependency and startup configuration, screenshot references, and dashboard data isolation. Also identified improvements to validation, pagination, search, and testing documentation. The review did not modify files or run build/lint commands.
 
 ### Code0 Usage Status
 
