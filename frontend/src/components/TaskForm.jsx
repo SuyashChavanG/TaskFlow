@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { CalendarDays, FileText, Flag, ListChecks } from "lucide-react";
 
 const initialForm = {
   title: "",
@@ -35,6 +36,7 @@ function TaskForm({ task, onSubmit, onCancel, loading }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     onSubmit({
       ...formData,
       dueDate: formData.dueDate || null,
@@ -42,67 +44,99 @@ function TaskForm({ task, onSubmit, onCancel, loading }) {
   };
 
   const inputClass =
-    "w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-500";
+    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
+
+      {/* Task Title */}
       <div>
-        <label className="mb-2 block text-sm text-slate-300">Task Title</label>
+        <label className="form-label">Task Title *</label>
+
         <input
+          type="text"
           name="title"
           value={formData.title}
           onChange={handleChange}
-          placeholder="Enter task title"
+          placeholder="e.g. Complete project documentation"
           required
           maxLength={100}
           className={inputClass}
         />
       </div>
 
+      {/* Description */}
       <div>
-        <label className="mb-2 block text-sm text-slate-300">Description</label>
+        <label className="form-label">
+          <span className="flex items-center gap-2">
+            <FileText size={15} />
+            Description
+          </span>
+        </label>
+
         <textarea
           name="description"
           value={formData.description}
           onChange={handleChange}
-          placeholder="Describe your task"
-          rows={3}
-          className={inputClass}
+          placeholder="Add details about your task..."
+          rows={4}
+          className={`${inputClass} resize-y`}
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {/* Status and Priority */}
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
         <div>
-          <label className="mb-2 block text-sm text-slate-300">Status</label>
+          <label className="form-label">
+            <span className="flex items-center gap-2">
+              <ListChecks size={15} />
+              Status
+            </span>
+          </label>
+
           <select
             name="status"
             value={formData.status}
             onChange={handleChange}
             className={inputClass}
           >
-            <option>Pending</option>
-            <option>In Progress</option>
-            <option>Completed</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
           </select>
         </div>
 
         <div>
-          <label className="mb-2 block text-sm text-slate-300">Priority</label>
+          <label className="form-label">
+            <span className="flex items-center gap-2">
+              <Flag size={15} />
+              Priority
+            </span>
+          </label>
+
           <select
             name="priority"
             value={formData.priority}
             onChange={handleChange}
             className={inputClass}
           >
-            <option>Low</option>
-            <option>Medium</option>
-            <option>High</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
           </select>
         </div>
       </div>
 
+      {/* Due Date */}
       <div>
-        <label className="mb-2 block text-sm text-slate-300">Due Date</label>
+        <label className="form-label">
+          <span className="flex items-center gap-2">
+            <CalendarDays size={15} />
+            Due Date
+          </span>
+        </label>
+
         <input
           type="date"
           name="dueDate"
@@ -112,21 +146,28 @@ function TaskForm({ task, onSubmit, onCancel, loading }) {
         />
       </div>
 
-      <div className="flex gap-3 pt-2">
-        <button
-          type="submit"
-          disabled={loading}
-          className="flex-1 rounded-lg bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
-        >
-          {loading ? "Saving..." : task ? "Update Task" : "Create Task"}
-        </button>
+      {/* Action Buttons */}
+      <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
 
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-lg border border-slate-700 px-5 py-3 text-slate-300 hover:bg-slate-700"
+          disabled={loading}
+          className="btn-secondary"
         >
           Cancel
+        </button>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="btn-primary"
+        >
+          {loading
+            ? "Saving..."
+            : task
+              ? "Update Task"
+              : "Create Task"}
         </button>
       </div>
     </form>
